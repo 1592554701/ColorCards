@@ -32,7 +32,7 @@ The interface follows Blender. In the 3D Viewport, open Sidebar → Nixx Colors 
 
 ## 调整与同步
 
-- 在色库下拉框切换千通彩立邦与 PANTONE。PANTONE 读取本机 COLOR_HELPER，其他电脑也需要安装该插件。立邦列表将中文名排在最前面。
+- 在色库下拉框切换千通彩立邦与 PANTONE（已内置集成 14 套 PANTONE 色库，无需额外安装 `COLOR_HELPER` 插件）。立邦列表将中文名排在最前面。
 - 视口标注大小可在 0.25 至 4 倍间调整，适用于固定和随动两种模式。成图 PNG 和相机 SVG 仍用成图标注大小。
 
 - N → 色卡 → 随视图缩放。关闭保持屏幕字号，开启以当前普通视图为基准，缩放限制为 0.1 至 8 倍。相机视图始终按成图画幅预览，不受普通视图的缩放开关或大小滑块影响。相机视图下可直接调节成图标注大小。相机 PNG 与成图 SVG 不受开关影响。
