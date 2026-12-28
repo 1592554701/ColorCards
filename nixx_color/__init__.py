@@ -85,7 +85,7 @@ def remember(i):
     saveprefs()
 def ensure_book(book):
     if book not in lazy:return
-    rows=ast.literal_eval(lazy[book])
+    rows=lazy[book] if isinstance(lazy[book],dict) else ast.literal_eval(lazy[book])
     for code,values in rows.items():
         rgb=linear(tuple(map(float,values.split(','))))
         lookup[book,code.strip()]=len(records)
@@ -101,11 +101,14 @@ def load():
         rgb=linear([x/255 for x in bytes.fromhex(h[1:])])
         pg=next((extra.get(b+'|'+code,{}).get('page') for b in ('NIPPON_QTC','NIPPON','NIPPON_PACK') if extra.get(b+'|'+code,{}).get('page')),'')
         records.append(('NIPPON_QTC',code,name,pg,rgb,lab(rgb),norm(code+' '+name+' '+EN_NAMES[code]),url,False))
+    pb=ROOT/'pantone.json'
+    if pb.is_file():
+        for k,v in json.loads(pb.read_text(encoding='utf8')).items():lazy[k]=v
     db=next((Path(p)/'COLOR_HELPER'/'color_data.py' for p in bpy.utils.script_paths(subdir='addons') if (Path(p)/'COLOR_HELPER'/'color_data.py').is_file()),None)
     if db:
         source=db.read_text(encoding='utf-8-sig')
         for match in re.finditer(r'(?m)^color_data_(PANTONE_\w+)\s*=\s*(\{[^}]*\})',source):
-            lazy[match[1]]=match[2]
+            lazy.setdefault(match[1],match[2])
     lookup={r[:2]:i for i,r in enumerate(records)}
     books[:]=[('NIPPON_QTC',UI['千通彩 · 立邦梦幻 1988'],UI['千通彩屏幕模拟色'])]
     books.extend((key,key.replace('_',' '),UI['COLOR_HELPER · 本地参考']) for key in sorted(lazy))
